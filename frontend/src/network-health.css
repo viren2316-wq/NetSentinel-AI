@@ -1,0 +1,91 @@
+.health-topology {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 20px;
+}
+
+.health-node-group {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.health-link {
+  width: 30px;
+  height: 2px;
+  flex-shrink: 0;
+  background: #45617e;
+}
+
+.health-node {
+  flex: 1;
+  min-width: 0;
+  background: #0b1523;
+  border: 1px solid #34465c;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.health-node.healthy {
+  border-color: #39dcc0;
+}
+
+.health-node.unhealthy {
+  border-color: #ff647c;
+}
+
+.health-node.unknown {
+  border-color: #eab85b;
+}
+
+.health-state {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #eab85b;
+}
+
+.healthy .health-state {
+  color: #39dcc0;
+}
+
+.unhealthy .health-state {
+  color: #ff647c;
+}
+
+.health-node h3 {
+  margin: 14px 0 4px;
+  font-size: 17px;
+}
+
+.health-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.health-values small {
+  display: block;
+  color: #92a7c0;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.health-values strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 850px) {
+  .health-topology {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .health-link {
+    display: none;
+  }
+}

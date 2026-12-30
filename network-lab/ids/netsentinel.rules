@@ -1,0 +1,1 @@
+alert tcp 10.77.10.0/24 any -> 10.77.20.10 8081 (msg:"NETSENTINEL restricted service connection attempt"; flags:S; flow:stateless; sid:1000001; rev:1;)

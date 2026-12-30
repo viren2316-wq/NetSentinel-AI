@@ -1,0 +1,130 @@
+name: netsentinel
+
+services:
+  router:
+    build:
+      context: ./network-lab/router
+      dockerfile: Dockerfile
+    image: netsentinel-router:1.0
+    container_name: ns-router
+    hostname: router
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./config/snmpd.local.conf:/etc/snmp/snmpd.conf:ro
+      - ./config/snmp-state.local:/var/lib/netsentinel-snmp
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      client_net:
+        ipv4_address: 10.77.10.2
+      server_net:
+        ipv4_address: 10.77.20.2
+      telemetry_net:
+        ipv4_address: 10.77.30.2
+
+  client:
+    image: alpine:3.22
+    container_name: ns-client
+    hostname: client
+    cap_add:
+      - NET_ADMIN
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        ip route replace 10.77.20.0/24 via 10.77.10.2
+        exec tail -f /dev/null
+    networks:
+      client_net:
+        ipv4_address: 10.77.10.10
+
+  webserver:
+    image: python:3.12-alpine
+    container_name: ns-webserver
+    hostname: webserver
+    cap_add:
+      - NET_ADMIN
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        ip route replace 10.77.10.0/24 via 10.77.20.2
+        mkdir -p /www
+        echo "NetSentinel AI Web Server" > /www/index.html
+        exec python -m http.server 8080 --bind 0.0.0.0 --directory /www
+    networks:
+      server_net:
+        ipv4_address: 10.77.20.10
+
+  ids:
+    build:
+      context: ./network-lab/ids
+      dockerfile: Dockerfile
+    image: netsentinel-ids:1.0
+    container_name: ns-ids
+    network_mode: "service:router"
+    depends_on:
+      - router
+    cap_add:
+      - NET_RAW
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    volumes:
+      - ./reports/ids:/var/log/suricata
+
+  database:
+    image: postgres:16-alpine
+    container_name: ns-database
+    hostname: database
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set database password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netsentinel -d netsentinel"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - management_net
+
+networks:
+  client_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.10.0/24
+
+  server_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.20.0/24
+
+  telemetry_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.30.0/24
+          gateway: 10.77.30.1
+
+  management_net:
+    driver: bridge
+
+volumes:
+  postgres_data:

@@ -1,0 +1,118 @@
+.monitor-device {
+  border: 1px solid #2b405b;
+  background: #0b1523;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+.monitor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.monitor-heading h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.monitor-heading span {
+  font-size: 12px;
+  color: #92a7c0;
+}
+
+.monitor-heading .green {
+  color: #39dcc0;
+}
+
+.monitor-heading .red {
+  color: #ff647c;
+}
+
+.monitor-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.monitor-metrics > div {
+  background: #152033;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.monitor-metrics small {
+  display: block;
+  color: #92a7c0;
+  margin-bottom: 10px;
+}
+
+.monitor-metrics strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-heading {
+  margin-top: 26px;
+}
+
+.throughput-scale {
+  margin-top: 14px;
+  font-size: 11px;
+  color: #92a7c0;
+}
+
+.throughput-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 130px;
+  gap: 6px;
+  padding: 12px 0;
+  margin-bottom: 10px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 42px,
+    #23344a 42px,
+    #23344a 43px
+  );
+}
+
+.throughput-pair {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.throughput-in,
+.throughput-out {
+  width: 40%;
+  max-width: 20px;
+  border-radius: 3px 3px 0 0;
+  transition: height 0.4s ease;
+}
+
+.throughput-in {
+  background: #39dcc0;
+}
+
+.throughput-out {
+  background: #60a5fa;
+}
+
+.blue {
+  color: #60a5fa;
+}
+
+@media (max-width: 650px) {
+  .monitor-metrics {
+    grid-template-columns: 1fr;
+  }
+}

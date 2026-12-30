@@ -1,0 +1,17 @@
+IP_FORWARD=1
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:NS_ALLOW - [0:0]
+:NS_BLOCK - [0:0]
+-A INPUT ! -s 10.77.30.1/32 -d 10.77.30.2/32 -p udp -m udp --dport 161 -j DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j NS_ALLOW
+-A FORWARD -s 10.77.10.10/32 -d 10.77.20.10/32 -p icmp -m icmp --icmp-type 8 -j NS_ALLOW
+-A FORWARD -s 10.77.10.10/32 -d 10.77.20.10/32 -p tcp -m tcp --dport 8080 -j NS_ALLOW
+-A FORWARD -j NS_BLOCK
+-A NS_ALLOW -j NFLOG --nflog-prefix NS_ALLOW --nflog-group 10
+-A NS_ALLOW -j ACCEPT
+-A NS_BLOCK -j NFLOG --nflog-prefix NS_BLOCK --nflog-group 11
+-A NS_BLOCK -j DROP
+COMMIT

@@ -1,0 +1,138 @@
+.snmp-trap-section {
+  margin: 32px 0;
+  color: #e7edf6;
+}
+
+.snmp-trap-header,
+.snmp-trap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.snmp-trap-header {
+  margin-bottom: 24px;
+}
+
+.snmp-trap-header h2 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.snmp-trap-header p,
+.snmp-trap-last-seen {
+  color: #93a1b8;
+}
+
+.snmp-trap-status,
+.snmp-trap-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.snmp-trap-status.online,
+.snmp-trap-badge.device {
+  background: #18332f;
+  color: #63d2bc;
+}
+
+.snmp-trap-status.offline {
+  background: #3c2d24;
+  color: #f5bd62;
+}
+
+.snmp-trap-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.snmp-trap-card,
+.snmp-trap-panel {
+  background: #141c2b;
+  border: 1px solid #273449;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.snmp-trap-card > span {
+  display: block;
+  color: #93a1b8;
+  margin-bottom: 14px;
+}
+
+.snmp-trap-card strong {
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.snmp-trap-toolbar select {
+  background: #0d1522;
+  color: #e7edf6;
+  border: 1px solid #344258;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.snmp-trap-table-wrap {
+  overflow-x: auto;
+}
+
+.snmp-trap-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.snmp-trap-table th,
+.snmp-trap-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #273449;
+  vertical-align: top;
+}
+
+.snmp-trap-table th,
+.snmp-trap-table small {
+  color: #93a1b8;
+}
+
+.snmp-trap-table small {
+  display: block;
+  margin-top: 6px;
+}
+
+.snmp-trap-badge.warning {
+  color: #f5bd62;
+  background: #403323;
+}
+
+.snmp-trap-badge.notice,
+.snmp-trap-badge.informational {
+  color: #63d2bc;
+  background: #18332f;
+}
+
+.snmp-trap-badge.test {
+  color: #91aaff;
+  background: #23304e;
+}
+
+.snmp-trap-table summary {
+  cursor: pointer;
+  color: #63d2bc;
+}
+
+.snmp-trap-table pre {
+  max-width: 380px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #aab9cc;
+  font-size: 12px;
+}

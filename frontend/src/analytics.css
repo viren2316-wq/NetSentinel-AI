@@ -1,0 +1,141 @@
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.analytics-grid .analytics-panel {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.rate-chart {
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 12px;
+}
+
+.axis {
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #8099b5;
+  font-size: 10px;
+}
+
+.chart-content {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  flex: 1;
+  gap: 3px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #23344a 0px,
+    #23344a 1px,
+    transparent 1px,
+    transparent 60px
+  );
+  background-size: 100% 120px;
+  background-repeat: no-repeat;
+}
+
+.bar-pair {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.traffic-bar {
+  width: 42%;
+  max-width: 13px;
+  border-radius: 3px 3px 0 0;
+  transition: height 0.4s ease;
+}
+
+.allowed-bar {
+  background: #39dcc0;
+}
+
+.blocked-bar {
+  background: #ff647c;
+}
+
+.chart-time {
+  display: block;
+  margin-top: 8px;
+  font-size: 9px;
+  color: #8099b5;
+  white-space: nowrap;
+}
+
+.protocol-item {
+  margin-top: 20px;
+}
+
+.analytics-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.progress-track {
+  background: #23344a;
+  height: 7px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #3276bb, #39dcc0);
+  transition: width 0.4s ease;
+}
+
+.protocol-item small,
+.blocked-port-row small {
+  color: #8099b5;
+  font-size: 11px;
+}
+
+.blocked-port-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid #23344a;
+  font-size: 12px;
+}
+
+.blocked-port-row strong {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.blocked-port-row small {
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .analytics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analytics-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
